@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Proyecto</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;700&display=swap');
+
+        :root {
+            --clr-primary: #ffd602;
+            --clr-brand: #d5040a;
+            --clr-secondary: #036cb6;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: "Lato", sans-serif;
+            overflow: hidden;
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 100vh;
+            position: relative;
+            display: grid;
+            grid-template-columns: 55% 45%;
+            grid-template-rows: 20% 50% 30%;
+            grid-template-areas: "nav aside"
+                "main aside"
+                "footer aside";
+        }
+
+        nav {
+            grid-area: nav;
+            display: flex;
+            animation: 2s navbar .5s ease-in-out;
+        }
+
+        .navbar__content {
+            padding-left: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar__content img {
+            width: 50px;
+        }
+
+        .navbar__content ul {
+            width: 450px;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            justify-content: space-evenly;
+        }
+
+        .navbar__content ul li a {
+            text-decoration: none;
+            color: var(--clr-brand);
+            font-weight: 300;
+        }
+
+        main {
+            margin: 0;
+            padding-left: 80px;
+            grid-area: main;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: 2s main .5s ease-in-out;
+        }
+
+        main p:first-child {
+            margin: 0 0 -15px 44px;
+            font-size: 33px;
+            font-weight: 300;
+        }
+
+        main h1 {
+            margin: 0;
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        main p:last-child {
+            font-size: 14px;
+            font-weight: 100;
+            width: 65%;
+        }
+
+        aside {
+            grid-area: aside;
+            background-image: linear-gradient(90deg, #fff 50%, var(--clr-primary) 50%);
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            align-items: center;
+        }
+
+        aside p {
+            writing-mode: vertical-rl;
+            font-size: 36px;
+            opacity: 0;
+            animation: aside-text .5s 2s ease-in-out forwards;
+        }
+
+        aside img {
+            width: 100%;
+            grid-column: 2 / 6;
+            grid-row: 1 / 2;
+            animation: 2s aside-img .5s ease-in-out;
+        }
+
+        footer {
+            grid-area: footer;
+            background-color: var(--clr-primary);
+            border-radius: 0 80px 0 0;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: flex-end;
+            animation: footer .5s 2.5s ease-in-out forwards;
+        }
+
+        footer div {
+            width: 130px;
+            height: 50%;
+            background-color: var(--clr-secondary);
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        footer div:hover img {
+            cursor: pointer;
+            transform: translateY(-20px);
+            transform: scale(1.1);
+            transition: transform .3s ease-in-out;
+        }
+
+        footer div img {
+            width: 160px;
+            position: absolute;
+            bottom: 20px;
+            transform: translateY(0);
+            transform: scale(1);
+            transition: transform .5s ease-in-out;
+        }
+
+        .loader {
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            animation: loading 2s linear forwards; 
+        }
+
+        .loader div {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--clr-primary);
+            margin: 10px;
+            animation: scaling 2s ease-in-out infinite;
+        }
+
+        .loader div:nth-child(1) {
+            animation-delay: .2s;
+        }
+
+        .loader div:nth-child(2) {
+            animation-delay: .4s;
+        }
+
+        .loader div:nth-child(3) {
+            animation-delay: .6s;
+        }
+
+        .modal {
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0 0 0 / .5);
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            place-items: center;
+        }
+
+        .modal-container {
+            width: 40%;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-container--slider {
+            width: 300px;
+            height: 200px;
+            transform-style: preserve-3d;
+        }
+
+        .modal-container--close {
+            align-self: flex-end;
+        }
+
+        .cards {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .card {
+            width: 50%;
+            height: 85%;
+            margin: 0 auto;
+            background-color: var(--clr-primary);
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            transition: transform .4s ease;
+            display: grid;
+            place-items: center;
+        }
+
+        .card img {
+           width: 100%;
+        }
+
+        #radio1,
+        #radio2,
+        #radio3 {
+            display: none;
+        }
+
+        #radio1:checked ~ .cards #card1,
+        #radio2:checked ~ .cards #card2, 
+        #radio3:checked ~ .cards #card3 {
+            transform: translateX(0) scale(1);
+            opacity: 1;
+            z-index: 1;
+        }
+
+        #radio1:checked ~ .cards #card2,
+        #radio2:checked ~ .cards #card3, 
+        #radio3:checked ~ .cards #card1 {
+            transform: translateX(40%) scale(.8);
+            opacity: .5;
+            z-index: 0;
+        }
+
+        #radio1:checked ~ .cards #card3,
+        #radio2:checked ~ .cards #card1, 
+        #radio3:checked ~ .cards #card2 {
+            transform: translateX(-40%) scale(.8);
+            opacity: .5;
+            z-index: 0;
+        }
+
+        .modal-container--button {
+            width: 240px;
+            padding: 20px;
+            border: none;
+            background-color: var(--clr-brand);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .visible {
+            display: grid;
+        }
+
+        @keyframes loading {
+            0% {
+                opacity: 1;
+                visibility: visible;
+            } 
+
+            95% {
+                opacity: 1;
+            }            
+
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        @keyframes scaling {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(.2);
+            }
+        }
+
+        @keyframes navbar {
+            from {
+                transform: translateY(-200px);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes main {
+            from {
+                transform: translateY(-600px);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes aside-text {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes aside-img {
+            from {
+                transform: translateX(600px);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        } 
+
+        @keyframes footer {
+            from {
+                transform: translateY(100%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <nav>
+            <div class="navbar__content">
+                <img src="https://i.ibb.co/MMmDPXN/lego.png" alt="Logo">
+                <ul>
+                    <li><a href="#">EXCLUSIVOS</a></li>
+                    <li><a href="#">NUEVOS LOGOS</a></li>
+                    <li><a href="#">GIFT CARDS</a></li>
+                    <li><a href="#">FIND A STORE</a></li>
+                </ul>
+            </div>
+        </nav>
+        <main>
+            <p>Diseña tu</p>
+            <h1>Super Héroe!</h1>
+            <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem impsum has
+                been the industryʼs standard dummy text ever since the 1500s, when an unknow printer took
+                a gallery of type and scrambled it to make a type specimen book.  
+            </p>
+        </main>
+        <aside>
+            <p>Superman</p>
+            <img src="https://i.ibb.co/x16pz1x/super-man.png" alt="Superman">
+        </aside>
+        <footer>
+            <div id="superheroButtons"> 
+                <img src="https://i.ibb.co/tKWqw8J/spiderman.png" alt="Spiderman">
+            </div>
+            <div id="superheroButtons">
+                <img src="https://i.ibb.co/Xzsdvgg/robin.png" alt="Robin">
+            </div>
+            <div id="superheroButtons">
+                <img src="https://i.ibb.co/M18p91c/batman.webp" alt="Batman">
+            </div>
+        </footer>
+        <div class="loader">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="modal hidden">
+            <div class="modal-container">
+                <img class="modal-container--close" src="https://img.icons8.com/windows/32/000000/macos-close.png" alt="Cerrar">
+                <div class="modal-container--slider">
+                    <input type="radio" name="slider1" id="radio1" checked>
+                    <input type="radio" name="slider1" id="radio2">
+                    <input type="radio" name="slider1" id="radio3">
+                    <div class="cards">
+                        <label id="card1" class="card" for="radio1">
+                            <img src="https://static.wikia.nocookie.net/lego-marvelsuperheroes/images/5/52/Spider-Man.png/revision/latest/top-crop/width/360/height/450?cb=20180724193709" alt="">
+                        </label>
+                        <label id="card2" class="card" for="radio2">
+                            <img src="https://i.pinimg.com/originals/a6/57/24/a6572497d91badc608615e399fdc3444.png" alt="">
+                        </label>
+                        <label id="card3" class="card" for="radio3">
+                            <img src="assets/images/lego-spiderman.png" alt="">
+                        </label>
+                    </div>
+                </div>
+                <button class="modal-container--button">Lo quiero!</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const modal = document.querySelector('.modal')
+        const superheroButtons = document.querySelectorAll('#superheroButtons')
+        const close = document.querySelector('.modal-container--close')
+
+        superheroButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modal.classList.remove('hidden')
+                modal.classList.add('visible')
+            })
+        })
+
+        close.addEventListener('click', () => {
+            modal.classList.add('hidden')
+            modal.classList.remove('visible')
+        })
+    </script>
+</body>
+</html>
