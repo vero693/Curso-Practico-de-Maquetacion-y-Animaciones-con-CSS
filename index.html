@@ -387,13 +387,13 @@
             <img src="https://i.ibb.co/x16pz1x/super-man.png" alt="Superman">
         </aside>
         <footer>
-            <div id="superheroButtons"> 
+            <div class="superheroButtons"> 
                 <img src="https://i.ibb.co/tKWqw8J/spiderman.png" alt="Spiderman">
             </div>
-            <div id="superheroButtons">
+            <div class="superheroButtons">
                 <img src="https://i.ibb.co/Xzsdvgg/robin.png" alt="Robin">
             </div>
-            <div id="superheroButtons">
+            <div class="superheroButtons">
                 <img src="https://i.ibb.co/M18p91c/batman.webp" alt="Batman">
             </div>
         </footer>
@@ -411,13 +411,13 @@
                     <input type="radio" name="slider1" id="radio3">
                     <div class="cards">
                         <label id="card1" class="card" for="radio1">
-                            <img src="https://static.wikia.nocookie.net/lego-marvelsuperheroes/images/5/52/Spider-Man.png/revision/latest/top-crop/width/360/height/450?cb=20180724193709" alt="">
+                            <img src="" alt="">
                         </label>
                         <label id="card2" class="card" for="radio2">
-                            <img src="https://i.pinimg.com/originals/a6/57/24/a6572497d91badc608615e399fdc3444.png" alt="">
+                            <img src="" alt="">
                         </label>
                         <label id="card3" class="card" for="radio3">
-                            <img src="assets/images/lego-spiderman.png" alt="">
+                            <img src="" alt="">
                         </label>
                     </div>
                 </div>
@@ -427,11 +427,31 @@
     </div>
     <script>
         const modal = document.querySelector('.modal')
-        const superheroButtons = document.querySelectorAll('#superheroButtons')
+        const superheroButtons = document.querySelectorAll('.superheroButtons')
         const close = document.querySelector('.modal-container--close')
+        const card1 = document.querySelector('#card1 img')
+        const card2 = document.querySelector('#card2 img')
+        const card3 = document.querySelector('#card3 img')
 
-        superheroButtons.forEach(btn => {
+        superheroButtons.forEach((btn, index) => {
             btn.addEventListener('click', () => {
+                if(index === 0) {
+                    card1.src = 'https://static.wikia.nocookie.net/lego-marvelsuperheroes/images/5/52/Spider-Man.png/revision/latest/top-crop/width/360/height/450?cb=20180724193709'
+                    card2.src = 'https://i.pinimg.com/originals/a6/57/24/a6572497d91badc608615e399fdc3444.png'
+                    card3.src = 'assets/images/lego-spiderman.png'
+                }
+
+                if(index === 1) {
+                    card1.src = 'assets/images/robin-lego1.png'
+                    card2.src = 'assets/images/robin-lego2.png'
+                    card3.src = 'assets/images/robin-lego3.png'
+                }
+
+                if(index === 2) {
+                    card1.src = 'assets/images/batman-lego1.png'
+                    card2.src = 'assets/images/batman-lego2.png'
+                    card3.src = 'assets/images/batman-lego3.png'
+                }
                 modal.classList.remove('hidden')
                 modal.classList.add('visible')
             })
